@@ -1,0 +1,68 @@
+# =============================================================================
+# K3s Development Environment - Example Configuration
+# =============================================================================
+# Copy this file to terraform.tfvars and update the values for your environment.
+
+# -----------------------------------------------------------------------------
+# Required Variables
+# -----------------------------------------------------------------------------
+
+# Unique name for this K3s deployment (3-32 chars, lowercase alphanumeric with hyphens)
+# This allows multiple deployments in the same environment
+name = "my-k3s-cluster"
+
+# Network Configuration
+vpc_id    = "vpc-xxxxxxxxx"
+subnet_id = "subnet-xxxxxxxxx"
+
+# SSH Key (must exist in the target region)
+key_name = "your-ssh-key-name"
+
+# -----------------------------------------------------------------------------
+# Optional: Instance Configuration
+# -----------------------------------------------------------------------------
+
+# EC2 instance type (default: t3.medium)
+# Use t3/m5/c5 for amd64, t4g/m6g/c6g for arm64
+# instance_type = "t3.medium"
+
+# CPU architecture: "amd64" or "arm64" (default: amd64)
+# architecture = "amd64"
+
+# Root volume size in GB (default: 30)
+# root_volume_size = 30
+
+# -----------------------------------------------------------------------------
+# Optional: Security Configuration
+# -----------------------------------------------------------------------------
+
+# CIDR blocks allowed to access the Kubernetes API (ports 443, 6443, 9443)
+# api_allowed_cidr_blocks = ["0.0.0.0/0"]
+
+# CIDR blocks allowed SSH access (port 22)
+# ssh_allowed_cidr_blocks = ["0.0.0.0/0"]
+
+# Enable/disable SSH access in security group (default: true)
+# enable_ssh_access = true
+
+# Enable termination protection (default: false)
+# enable_termination_protection = false
+
+# Assign an Elastic IP for static public address (default: false)
+# enable_eip = false
+
+# -----------------------------------------------------------------------------
+# Optional: Resource Naming
+# -----------------------------------------------------------------------------
+
+# Project name for resource naming prefix (default: digitalis)
+# project_name = "digitalis"
+
+# Environment name (default: dev)
+# environment = "dev"
+
+# Additional tags for all resources
+# tags = {
+#   Team  = "platform"
+#   Owner = "devops"
+# }
